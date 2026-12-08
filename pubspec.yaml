@@ -1,0 +1,26 @@
+name: ai_cheat_engine
+description: "AI Cheat Engine — Cheat Engine-like memory scanner with an AI agent (Windows)."
+publish_to: 'none'
+
+version: 1.8.5+14
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.0
+
+  cupertino_icons: ^1.0.8
+  file_picker: ^13.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_symbol.png
