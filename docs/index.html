@@ -23,6 +23,8 @@
     --bg:#070b14; --bg2:#0b1220; --panel:#0d1526; --panel2:#111c31;
     --line:#1e2c47; --text:#e9eff8; --muted:#a3b4cc; --muted2:#7e92b0;
     --green:#00e676; --green-hover:#2bf28a; --green-ink:#04120a; --green-soft:rgba(0,230,118,.12);
+    --beta:#ffb020; --beta-ink:#211300; --beta-soft:rgba(255,176,32,.12);
+    --stable:#4da3ff; --stable-hover:#6cb3ff; --stable-ink:#081c36; --stable-soft:rgba(77,163,255,.12);
     --nav-bg:rgba(7,11,20,.86); --shadow:0 24px 60px rgba(0,0,0,.5);
     --glow:rgba(0,230,118,.13);
   }
@@ -31,6 +33,8 @@
     --bg:#f4f7fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#eef3fa;
     --line:#d5dfec; --text:#0b1526; --muted:#3f5570; --muted2:#5a718c;
     --green:#00994d; --green-hover:#00b35e; --green-ink:#ffffff; --green-soft:rgba(0,153,77,.10);
+    --beta:#f59e0b; --beta-ink:#211300; --beta-soft:rgba(245,158,11,.12);
+    --stable:#2563eb; --stable-hover:#1d4ed8; --stable-ink:#ffffff; --stable-soft:rgba(37,99,235,.10);
     --nav-bg:rgba(244,247,251,.88); --shadow:0 24px 60px rgba(15,35,70,.16);
     --glow:rgba(0,153,77,.10);
   }
@@ -83,6 +87,24 @@
   .burger{display:none}
   .mobile-menu{display:none}
 
+  /* nav download dropdown */
+  .dl-wrap{position:relative; display:inline-flex}
+  .dl-wrap .btn.small svg{vertical-align:-1px; margin-left:5px}
+  .dl-dropdown{
+    position:absolute; top:calc(100% + 10px); right:0; z-index:60; width:308px; max-width:calc(100vw - 24px);
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+    padding:8px; opacity:0; visibility:hidden; transform:translateY(-4px); pointer-events:none;
+    transition:opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s linear 180ms;
+  }
+  .dl-dropdown.open{opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s}
+  .dl-dropdown a{display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; color:var(--text); transition:background-color 140ms ease, transform 160ms var(--ease-out)}
+  .dl-dropdown a:active{transform:scale(.98)}
+  @media (hover:hover) and (pointer:fine){ .dl-dropdown a:hover{background:var(--panel2); text-decoration:none} }
+  .dl-dropdown .dl-txt{flex:1; min-width:0}
+  .dl-dropdown .t{display:block; font-weight:600; font-size:14.5px; line-height:1.35}
+  .dl-dropdown .s{display:block; color:var(--muted); font-size:12.5px; line-height:1.4}
+  .dl-dropdown .tag{margin-left:auto; flex:none}
+
   /* ---------- hero ---------- */
   header{padding:76px 0 70px; background:radial-gradient(900px 480px at 78% -10%, var(--glow), transparent 60%)}
   .hero{display:grid; grid-template-columns:1fr 1.15fr; gap:52px; align-items:center}
@@ -93,7 +115,8 @@
   .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:26px}
   .badge{font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 12px; background:var(--bg2)}
   .badge b{color:var(--text); font-weight:600}
-  .badge.beta b{color:var(--green)}
+  .badge.beta b{color:var(--beta)}
+  .badge.stable b{color:var(--stable)}
   .shot-frame{border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel)}
   .shot-frame img{width:100%; height:auto; display:block}
 
@@ -135,14 +158,17 @@
 
   /* download */
   .dl{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:42px; text-align:center}
-  .dl + .dl{margin-top:22px}
-  .dl.beta{border-color:var(--green); background:linear-gradient(180deg, var(--green-soft), var(--panel) 58%); box-shadow:var(--shadow)}
+  .dl + .dl{margin-top:14px}
+  .dl.beta{border-color:var(--beta); background:linear-gradient(180deg, var(--beta-soft), var(--panel) 58%); box-shadow:var(--shadow)}
+  .dl.stable{border-color:color-mix(in srgb, var(--stable) 55%, var(--line)); background:linear-gradient(180deg, var(--stable-soft), var(--panel) 58%)}
+  .btn.stable-btn{background:var(--stable); color:var(--stable-ink)}
+  @media (hover:hover) and (pointer:fine){ .btn.stable-btn:hover{background:var(--stable-hover)} }
   .dl h2{margin:0 0 10px; font-size:29px}
   .dl .dsub{color:var(--muted); margin:0 auto 28px; max-width:56ch}
   .dl-head{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:10px}
   .dl-head h2{margin:0}
-  .beta-tag{display:inline-block; background:var(--green); color:var(--green-ink); font-weight:800; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
-  .stable-tag{display:inline-block; background:var(--panel2); color:var(--muted); border:1px solid var(--line); font-weight:700; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
+  .beta-tag{display:inline-block; background:var(--beta); color:var(--beta-ink); font-weight:800; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
+  .stable-tag{display:inline-block; background:var(--stable); color:var(--stable-ink); font-weight:700; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
   .dl-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
   .btn.big{font-size:18px; padding:15px 34px}
   .btn.model{background:transparent; color:var(--text); border-color:var(--green); font-size:18px; padding:15px 30px; font-weight:700}
@@ -193,12 +219,12 @@
     .nav-links a.nl{display:none}
     .burger{display:inline-flex}
     .mobile-menu{
-      display:block; position:sticky; top:var(--nav-h); z-index:49; background:var(--nav-bg);
+      display:block; position:fixed; top:var(--nav-h); left:0; right:0; z-index:49; background:var(--nav-bg);
       backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
-      padding:10px 24px 16px; opacity:0; transform:translateY(-6px); pointer-events:none;
-      transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+      padding:0 24px; max-height:0; overflow:hidden; visibility:hidden; opacity:0; transform:translateY(-6px); pointer-events:none;
+      transition:max-height 240ms var(--ease-out), padding 240ms var(--ease-out), opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 240ms;
     }
-    .mobile-menu.open{opacity:1; transform:translateY(0); pointer-events:auto}
+    .mobile-menu.open{max-height:330px; padding:10px 24px 16px; visibility:visible; opacity:1; transform:translateY(0); pointer-events:auto; transition:max-height 240ms var(--ease-out), padding 240ms var(--ease-out), opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s}
     .mobile-menu a{display:block; color:var(--text); font-weight:500; font-size:16px; padding:11px 4px; border-bottom:1px solid var(--line)}
     .mobile-menu a:last-child{border-bottom:0}
     .mobile-menu a:hover{text-decoration:none; color:var(--green)}
@@ -229,7 +255,14 @@
       <button class="icon-btn burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="btn small" href="#download">Download</a>
+      <div class="dl-wrap">
+        <button class="btn small" id="dlBtn" type="button" aria-haspopup="true" aria-expanded="false">Download<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dl-dropdown" id="dlDropdown" role="menu" aria-label="Download versions">
+          <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip" role="menuitem"><span class="dl-txt"><span class="t">AI Cheat Engine v2.0.1</span><span class="s">App for Windows · 31.8 MB</span></span><span class="tag beta-tag">BETA</span></a>
+          <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf" role="menuitem"><span class="dl-txt"><span class="t">AI model</span><span class="s">Optional, for the Beta · 241 MB</span></span></a>
+          <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip" role="menuitem"><span class="dl-txt"><span class="t">AI Cheat Engine v1.8.5</span><span class="s">App for Windows · 12.2 MB</span></span><span class="tag stable-tag">STABLE</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </nav>
@@ -255,7 +288,7 @@
       </div>
       <div class="badges">
         <span class="badge beta"><b>v2.0.1 Beta</b> — newest</span>
-        <span class="badge"><b>v1.8.5</b> — stable</span>
+        <span class="badge stable"><b>v1.8.5</b> — stable</span>
         <span class="badge">Windows 10 / 11 · 64-bit</span>
         <span class="badge">Free · MIT license</span>
         <span class="badge">Single-player only</span>
@@ -441,7 +474,7 @@
     <div class="dl stable">
       <div class="dl-head"><span class="stable-tag">STABLE</span><h2>AI Cheat Engine v1.8.5</h2></div>
       <p class="dsub">The proven build. Free for Windows. No installer, no account, no ads.</p>
-      <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download for Windows — 12.2 MB</a>
+      <a class="btn big stable-btn" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download for Windows — 12.2 MB</a>
       <div class="reqs">
         <span>Windows 10 / 11, 64-bit</span>
         <span>Unzip and run <b>ai_cheat_engine.exe</b></span>
@@ -496,6 +529,16 @@
     document.documentElement.setAttribute('data-theme', cur);
     try { localStorage.setItem('ace-theme', cur); } catch (e) { }
   });
+  var dlBtn = document.getElementById('dlBtn'), dlDropdown = document.getElementById('dlDropdown'), dlWrap = dlBtn.parentElement;
+  function closeDl() { dlDropdown.classList.remove('open'); dlBtn.setAttribute('aria-expanded', 'false'); }
+  dlBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = dlDropdown.classList.toggle('open');
+    dlBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) { if (!dlWrap.contains(e.target)) closeDl(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDl(); });
+  dlDropdown.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDl); });
   var menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
   menuBtn.addEventListener('click', function () {
     var open = mobileMenu.classList.toggle('open');
