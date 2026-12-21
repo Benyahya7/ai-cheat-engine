@@ -80,6 +80,15 @@
   .dl{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:40px; text-align:center}
   .dl h2{margin-top:0}
   .dl .big{font-size:19px; padding:16px 36px}
+  .dl.beta{border-color:rgba(0,230,118,.45); background:linear-gradient(180deg, rgba(0,230,118,.08), var(--panel) 55%); margin-bottom:22px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .beta-tag{display:inline-block; background:var(--green); color:#04120a; font-weight:800; font-size:12.5px; letter-spacing:2px; padding:4px 14px; border-radius:999px; margin-bottom:14px}
+  .dl-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btn.model{background:transparent; color:var(--text); border:1px solid var(--green); font-size:19px; padding:16px 30px; font-weight:700; border-radius:999px}
+  .btn.model:hover{color:var(--green); text-decoration:none}
+  .whatsnew{margin:28px auto 0; max-width:620px; text-align:left; color:var(--muted); font-size:15px; padding-left:22px}
+  .whatsnew li{margin:6px 0}
+  .whatsnew b{color:var(--text)}
+  .dl.stable h2{font-size:26px}
   .reqs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:22px 0 0; color:var(--muted); font-size:14px}
   .reqs span{border:1px solid var(--line); border-radius:999px; padding:5px 13px; background:var(--bg2)}
   .sum{margin:26px auto 0; max-width:560px; text-align:left; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:var(--muted)}
@@ -185,7 +194,7 @@
       <div class="card"><h3>Disassembly</h3><p>Real machine code at any address, plus “find what writes here” — hardware breakpoints catch the exact instruction changing a value.</p></div>
       <div class="card"><h3>Structure dissect</h3><p>Maps the fields around an address — health, ammo, position, names, pointers — in one view.</p></div>
       <div class="card"><h3>Cheat tables</h3><p>Save your finds, close everything, load them back later. Chains re-resolve, frozen values come right back.</p></div>
-      <div class="card"><h3>Unreal / Unity</h3><p>Detects the engine. For Unreal games it walks straight to your player instead of blind scanning.</p></div>
+      <div class="card"><h3>Unreal / Unity</h3><p>Experimental support: it detects the engine, and for Unreal games it tries to walk straight to your player instead of blind scanning. Full object-name browsing isn't there yet.</p></div>
       <div class="card"><h3>Trainer export</h3><p>Turn a table into a small standalone trainer exe with hotkeys — F1, F2 — you can give to a friend.</p></div>
       <div class="card"><h3>Day / night themes</h3><p>Light by day, dark by night, switching automatically on your clock — or forced with one tap.</p></div>
       <div class="card"><h3>Your keys stay yours</h3><p>API keys are entered at runtime and kept in memory only. Never saved to disk, never sent anywhere but the provider you picked.</p></div>
@@ -212,9 +221,46 @@
 
 <section id="download">
   <div class="wrap">
-    <div class="dl">
-      <h2>Download AI Cheat Engine v1.8.5</h2>
-      <p class="sub" style="margin:0 auto 26px">Free for Windows. No installer, no account, no ads.</p>
+    <div class="dl beta">
+      <span class="beta-tag">BETA</span>
+      <h2>Download AI Cheat Engine v2.0.1 <span style="color:var(--green)">Beta</span></h2>
+      <p class="sub" style="margin:0 auto 26px">The newest build — the AI moves in. Free for Windows, no installer, no account, no ads.</p>
+      <div class="dl-btns">
+        <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip">Download the app — 31.8 MB</a>
+        <a class="btn model" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf">Download the AI model — 241 MB</a>
+      </div>
+      <p class="note" style="max-width:640px; margin-left:auto; margin-right:auto"><b>The model is optional.</b>
+      It is the app's built-in AI brain — a FunctionGemma model fine-tuned for this app — so the AI chat
+      works with no API key and no internet. Skip it here if you like: the app can download it by itself
+      with one tap in Settings. If you grab it now, drop the file into the app's <b>models</b> folder.</p>
+      <ul class="whatsnew">
+        <li><b>Built-in offline AI</b> — one tap downloads the model, then the chat works with no key.</li>
+        <li><b>Unknown-value scan</b> — narrow by changed / increased / decreased when you don't know the number.</li>
+        <li><b>Int64 + Int16</b> scans join Int32, Float, Double, Byte and String.</li>
+        <li><b>Value behaviors</b> — values that climb on their own, loop up and down, or drift on a timer.</li>
+        <li><b>Look</b> — the agent screenshots your game window and reads the numbers on screen itself.</li>
+        <li><b>Make it permanent</b> — one-click code patches that stop the game changing a value, restored byte-exact.</li>
+      </ul>
+      <div class="reqs">
+        <span>Windows 10 / 11, 64-bit</span>
+        <span>Unzip and run <b>ai_cheat_engine.exe</b></span>
+        <span>Keep <b>memory_engine.dll</b> beside it</span>
+        <span>Single-player games only</span>
+      </div>
+      <div class="sum">
+        <button class="copybtn" data-t="md5beta" type="button">Copy</button>
+        MD5 — app zip<br><code id="md5beta">8c4fdd30018f764e32dc87f5ca9fcce4</code>
+      </div>
+      <div class="sum">
+        <button class="copybtn" data-t="md5model" type="button">Copy</button>
+        MD5 — AI model<br><code id="md5model">d89deb9e960f1a47b21c58833720f697</code>
+      </div>
+      <p class="note">Beta means newer and less battle-tested. If anything misbehaves, the stable
+      build below still works — and an <a href="https://github.com/Benyahya7/ai-cheat-engine/issues">issue report</a> helps a lot.</p>
+    </div>
+    <div class="dl stable">
+      <h2>Prefer the stable build? v1.8.5</h2>
+      <p class="sub" style="margin:0 auto 26px">The proven build. Free for Windows. No installer, no account, no ads.</p>
       <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download for Windows — 12.2 MB</a>
       <div class="reqs">
         <span>Windows 10 / 11, 64-bit</span>
@@ -222,7 +268,7 @@
         <span>Keep <b>memory_engine.dll</b> beside it</span>
       </div>
       <div class="sum">
-        <button id="copyMd5" type="button">Copy</button>
+        <button class="copybtn" data-t="md5" type="button">Copy</button>
         MD5 checksum<br><code id="md5">054017f2d9cec53eed87e14c7caec356</code>
       </div>
       <p class="note"><b>Your API key stays yours.</b> The app asks for a key only
@@ -247,17 +293,19 @@
 </footer>
 
 <script>
-  document.getElementById('copyMd5').addEventListener('click', function () {
-    var md5 = document.getElementById('md5').textContent.trim();
-    var done = function () { this.textContent = 'Copied'; }.bind(this);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(md5).then(done, function () { });
-    } else {
-      var t = document.createElement('textarea');
-      t.value = md5; document.body.appendChild(t); t.select();
-      try { document.execCommand('copy'); done(); } catch (e) { }
-      document.body.removeChild(t);
-    }
+  document.querySelectorAll('.copybtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var md5 = document.getElementById(btn.getAttribute('data-t')).textContent.trim();
+      var done = function () { btn.textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md5).then(done, function () { });
+      } else {
+        var t = document.createElement('textarea');
+        t.value = md5; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) { }
+        document.body.removeChild(t);
+      }
+    });
   });
 </script>
 
