@@ -1,159 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Cheat Engine — Tell it what you want. It finds it.</title>
-<meta name="description" content="AI Cheat Engine is a Cheat Engine-style memory scanner for Windows with an AI agent that drives the scans for you. Free download, single-player games only.">
+<meta name="description" content="AI Cheat Engine is a Cheat Engine-style memory scanner for Windows with an AI agent that drives the scans for you. Built-in offline AI, no key needed. Free download, single-player games only.">
 <link rel="icon" type="image/png" href="assets/logo-symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function(){try{var t=localStorage.getItem('ace-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
   :root{
-    --bg:#070b14; --bg2:#0b1220; --panel:#0d1526; --panel2:#111c31;
-    --line:#1c2a44; --text:#e8eef7; --muted:#93a4bd; --muted2:#6b7d97;
-    --green:#00e676; --green-dark:#00b35e; --green-soft:rgba(0,230,118,.12);
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
     --radius:16px;
+    --nav-h:64px;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#070b14; --bg2:#0b1220; --panel:#0d1526; --panel2:#111c31;
+    --line:#1e2c47; --text:#e9eff8; --muted:#a3b4cc; --muted2:#7e92b0;
+    --green:#00e676; --green-hover:#2bf28a; --green-ink:#04120a; --green-soft:rgba(0,230,118,.12);
+    --nav-bg:rgba(7,11,20,.86); --shadow:0 24px 60px rgba(0,0,0,.5);
+    --glow:rgba(0,230,118,.13);
+  }
+  [data-theme="light"]{
+    color-scheme:light;
+    --bg:#f4f7fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#eef3fa;
+    --line:#d5dfec; --text:#0b1526; --muted:#3f5570; --muted2:#5a718c;
+    --green:#00994d; --green-hover:#00b35e; --green-ink:#ffffff; --green-soft:rgba(0,153,77,.10);
+    --nav-bg:rgba(244,247,251,.88); --shadow:0 24px 60px rgba(15,35,70,.16);
+    --glow:rgba(0,153,77,.10);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    transition:background-color 240ms ease, color 240ms ease;
   }
+  ::selection{background:var(--green); color:var(--green-ink)}
   a{color:var(--green); text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 24px}
-  /* nav */
-  nav{position:sticky; top:0; z-index:10; background:rgba(7,11,20,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex; align-items:center; gap:16px; height:64px}
-  .brand{display:flex; align-items:center; gap:12px; color:var(--text); font-weight:700; font-size:17px; letter-spacing:.2px}
+  :focus-visible{outline:2px solid var(--green); outline-offset:3px; border-radius:6px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  section{scroll-margin-top:calc(var(--nav-h) + 16px)}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky; top:0; z-index:50; background:var(--nav-bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; align-items:center; gap:14px; height:var(--nav-h)}
+  .brand{display:flex; align-items:center; gap:11px; color:var(--text); font-weight:700; font-size:16.5px; letter-spacing:-.01em; white-space:nowrap}
   .brand:hover{text-decoration:none}
-  .brand img{width:36px; height:36px; border-radius:9px; background:#fff; padding:2px; display:block}
-  nav .links{margin-left:auto; display:flex; align-items:center; gap:22px; font-size:15px}
-  nav .links a{color:var(--muted)}
-  nav .links a:hover{color:var(--text); text-decoration:none}
+  .brand img{width:34px; height:34px; border-radius:9px; background:#fff; padding:2px; display:block}
+  .nav-links{margin-left:auto; display:flex; align-items:center; gap:4px}
+  .nav-links a.nl{color:var(--muted); font-size:14.5px; font-weight:500; padding:8px 11px; border-radius:9px; transition:color 160ms ease, background-color 160ms ease}
+  .nav-links a.nl:hover{color:var(--text); background:var(--panel2); text-decoration:none}
   .btn{
-    display:inline-block; background:var(--green); color:#04120a; font-weight:700;
-    padding:12px 26px; border-radius:999px; border:0; cursor:pointer; font-size:16px;
+    display:inline-block; background:var(--green); color:var(--green-ink); font-weight:700;
+    padding:12px 26px; border-radius:999px; border:1px solid transparent; cursor:pointer; font-size:16px;
+    transition:transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
-  .btn:hover{background:#2bf28a; text-decoration:none}
-  .btn.small{padding:9px 18px; font-size:14px}
-  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--green); color:var(--green)}
-  /* hero */
-  header{padding:84px 0 64px; background:radial-gradient(900px 480px at 75% -10%, rgba(0,230,118,.14), transparent 60%), radial-gradient(700px 420px at 10% 110%, rgba(0,150,255,.10), transparent 60%)}
-  .hero{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
-  .hero h1{font-size:52px; line-height:1.08; margin:0 0 18px; letter-spacing:-1.2px}
+  .btn:active{transform:scale(.97)}
+  .btn.small{padding:8px 18px; font-size:14px; margin-left:8px}
+  .btn.ghost{background:transparent; color:var(--text); border-color:var(--line)}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover{background:var(--green-hover); text-decoration:none}
+    .btn.ghost:hover{border-color:var(--green); color:var(--green); background:transparent}
+  }
+  .icon-btn{
+    display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; margin-left:6px;
+    border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer;
+    transition:transform 160ms var(--ease-out), color 160ms ease, border-color 160ms ease;
+  }
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn:hover{color:var(--text); border-color:var(--muted2)}
+  .icon-btn svg{width:18px; height:18px; display:block}
+  [data-theme="dark"] .icon-sun{display:block} [data-theme="dark"] .icon-moon{display:none}
+  [data-theme="light"] .icon-sun{display:none} [data-theme="light"] .icon-moon{display:block}
+  .burger{display:none}
+  .mobile-menu{display:none}
+
+  /* ---------- hero ---------- */
+  header{padding:76px 0 70px; background:radial-gradient(900px 480px at 78% -10%, var(--glow), transparent 60%)}
+  .hero{display:grid; grid-template-columns:1fr 1.15fr; gap:52px; align-items:center}
+  .hero h1{font-size:50px; line-height:1.07; margin:0 0 18px; letter-spacing:-.03em; font-weight:800; text-wrap:balance}
   .hero h1 span{color:var(--green)}
-  .hero p.lede{font-size:19px; color:var(--muted); margin:0 0 28px; max-width:52ch}
-  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+  .hero p.lede{font-size:18.5px; color:var(--muted); margin:0 0 28px; max-width:50ch}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
   .badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:26px}
   .badge{font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:5px 12px; background:var(--bg2)}
   .badge b{color:var(--text); font-weight:600}
-  .logo-tile{background:#fff; border-radius:20px; padding:28px; box-shadow:0 24px 70px rgba(0,0,0,.5), 0 0 0 1px var(--line)}
-  .logo-tile img{width:100%; height:auto; display:block; border-radius:8px}
-  .logo-cap{text-align:center; color:var(--muted2); font-size:13px; margin-top:14px}
-  /* sections */
-  section{padding:72px 0}
-  section h2{font-size:32px; margin:0 0 10px; letter-spacing:-.6px}
-  section .sub{color:var(--muted); margin:0 0 36px; max-width:64ch}
+  .badge.beta b{color:var(--green)}
+  .shot-frame{border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); background:var(--panel)}
+  .shot-frame img{width:100%; height:auto; display:block}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0}
+  section h2{font-size:31px; margin:0 0 12px; letter-spacing:-.02em; font-weight:800; text-wrap:balance}
+  section .sub{color:var(--muted); margin:0 0 40px; max-width:62ch; font-size:16.5px}
+  .alt{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+
+  /* why — benefit rows */
+  .why-list{border-top:1px solid var(--line)}
+  .why-row{display:grid; grid-template-columns:300px 1fr; gap:14px 44px; padding:26px 0; border-bottom:1px solid var(--line)}
+  .why-row h3{margin:0; font-size:18.5px; letter-spacing:-.01em}
+  .why-row p{margin:0; color:var(--muted); font-size:16px; max-width:62ch}
+  .why-row p b{color:var(--text); font-weight:600}
+
   /* steps */
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
   .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px}
+  .alt .step{background:var(--bg)}
   .step .n{width:38px; height:38px; border-radius:50%; background:var(--green-soft); color:var(--green); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; margin-bottom:14px}
   .step h3{margin:0 0 8px; font-size:18px}
   .step p{margin:0; color:var(--muted); font-size:15px}
-  .step code{background:rgba(255,255,255,.07); padding:2px 7px; border-radius:6px; font-size:13.5px; color:#c8f7dc}
+  .step code, .card code{background:var(--green-soft); padding:2px 7px; border-radius:6px; font-size:13.5px; color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
   /* features */
   .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
-  .card h3{margin:0 0 8px; font-size:17px}
+  .card h3{margin:0 0 8px; font-size:16.5px}
   .card h3::before{content:""; display:block; width:26px; height:4px; border-radius:2px; background:var(--green); margin-bottom:12px}
-  .card p{margin:0; color:var(--muted); font-size:15px}
+  .card p{margin:0; color:var(--muted); font-size:14.5px}
+
   /* screenshots */
   .shots{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-  figure{margin:0; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
-  figure img{width:100%; height:auto; display:block}
-  figcaption{padding:14px 18px; color:var(--muted); font-size:14px; border-top:1px solid var(--line)}
-  figcaption b{color:var(--text)}
+  figure{margin:0}
+  figure .fig-label{font-size:14px; font-weight:600; color:var(--muted); margin:0 0 10px}
+  figure .fig-label b{color:var(--text)}
+  .shots .shot-frame{border-radius:14px}
+
   /* download */
-  .dl{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:40px; text-align:center}
-  .dl h2{margin-top:0}
-  .dl .big{font-size:19px; padding:16px 36px}
-  .dl.beta{border-color:rgba(0,230,118,.45); background:linear-gradient(180deg, rgba(0,230,118,.08), var(--panel) 55%); margin-bottom:22px; box-shadow:0 18px 50px rgba(0,0,0,.35)}
-  .beta-tag{display:inline-block; background:var(--green); color:#04120a; font-weight:800; font-size:12.5px; letter-spacing:2px; padding:4px 14px; border-radius:999px; margin-bottom:14px}
+  .dl{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:42px; text-align:center}
+  .dl + .dl{margin-top:22px}
+  .dl.beta{border-color:var(--green); background:linear-gradient(180deg, var(--green-soft), var(--panel) 58%); box-shadow:var(--shadow)}
+  .dl h2{margin:0 0 10px; font-size:29px}
+  .dl .dsub{color:var(--muted); margin:0 auto 28px; max-width:56ch}
+  .dl-head{display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:10px}
+  .dl-head h2{margin:0}
+  .beta-tag{display:inline-block; background:var(--green); color:var(--green-ink); font-weight:800; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
+  .stable-tag{display:inline-block; background:var(--panel2); color:var(--muted); border:1px solid var(--line); font-weight:700; font-size:12px; letter-spacing:.14em; padding:5px 14px; border-radius:999px}
   .dl-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
-  .btn.model{background:transparent; color:var(--text); border:1px solid var(--green); font-size:19px; padding:16px 30px; font-weight:700; border-radius:999px}
-  .btn.model:hover{color:var(--green); text-decoration:none}
-  .whatsnew{margin:28px auto 0; max-width:620px; text-align:left; color:var(--muted); font-size:15px; padding-left:22px}
-  .whatsnew li{margin:6px 0}
+  .btn.big{font-size:18px; padding:15px 34px}
+  .btn.model{background:transparent; color:var(--text); border-color:var(--green); font-size:18px; padding:15px 30px; font-weight:700}
+  @media (hover:hover) and (pointer:fine){ .btn.model:hover{color:var(--green); background:transparent} }
+  .whatsnew{margin:30px auto 0; max-width:600px; text-align:left; color:var(--muted); font-size:15px; padding-left:22px}
+  .whatsnew li{margin:7px 0}
   .whatsnew b{color:var(--text)}
-  .dl.stable h2{font-size:26px}
-  .reqs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:22px 0 0; color:var(--muted); font-size:14px}
+  .reqs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:24px 0 0; color:var(--muted); font-size:14px}
   .reqs span{border:1px solid var(--line); border-radius:999px; padding:5px 13px; background:var(--bg2)}
-  .sum{margin:26px auto 0; max-width:560px; text-align:left; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13.5px; color:var(--muted)}
-  .sum code{color:var(--text); word-break:break-all; font-size:12.5px}
-  .sum button{float:right; background:transparent; border:1px solid var(--line); color:var(--green); border-radius:8px; padding:4px 10px; cursor:pointer; font-size:12.5px}
+  .sums{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+  .sum{flex:1 1 300px; max-width:430px; text-align:left; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:13px 16px; font-size:13px; color:var(--muted)}
+  .sum code{color:var(--text); word-break:break-all; font-size:12.5px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums}
+  .sum button{float:right; background:transparent; border:1px solid var(--line); color:var(--green); border-radius:8px; padding:4px 12px; cursor:pointer; font-size:12.5px; font-weight:600; transition:transform 160ms var(--ease-out), border-color 160ms ease}
+  .sum button:active{transform:scale(.95)}
   .sum button:hover{border-color:var(--green)}
-  .note{color:var(--muted); font-size:14px; margin-top:22px}
+  .note{color:var(--muted); font-size:14.5px; margin:22px auto 0; max-width:640px}
   .note b{color:var(--text)}
+
   /* footer */
-  footer{border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted2); font-size:14px}
-  footer .wrap{display:flex; gap:20px; flex-wrap:wrap; align-items:center}
+  footer{border-top:1px solid var(--line); padding:38px 0 46px; color:var(--muted2); font-size:14px}
+  footer .wrap{display:flex; gap:16px 22px; flex-wrap:wrap; align-items:center}
   footer .right{margin-left:auto; display:flex; gap:20px}
   footer a{color:var(--muted)}
+  footer .by{color:var(--muted)}
+  footer .by b{color:var(--text); font-weight:600}
+
+  /* reveal (one authored moment: gentle rise on first view) */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 520ms var(--ease-out), transform 520ms var(--ease-out)}
+  .reveal.in{opacity:1; transform:translateY(0)}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr; gap:36px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
   @media (max-width:860px){
-    .hero{grid-template-columns:1fr}
-    .hero h1{font-size:38px}
-    .steps,.grid,.shots{grid-template-columns:1fr}
-    nav .links a{display:none}
-    header{padding:56px 0 44px}
-    section{padding:52px 0}
+    nav .wrap{gap:8px; padding:0 16px}
+    .brand{font-size:15px; gap:8px}
+    .brand img{width:30px; height:30px}
+    .icon-btn{width:34px; height:34px; margin-left:4px}
+    .btn.small{padding:7px 13px; font-size:13px; margin-left:4px}
+    .steps,.shots{grid-template-columns:1fr}
+    .why-row{grid-template-columns:1fr; gap:6px; padding:22px 0}
+    header{padding:52px 0 48px}
+    section{padding:56px 0}
+    .hero h1{font-size:37px}
+    section h2{font-size:26px}
+    .dl{padding:30px 22px}
+    .nav-links a.nl{display:none}
+    .burger{display:inline-flex}
+    .mobile-menu{
+      display:block; position:sticky; top:var(--nav-h); z-index:49; background:var(--nav-bg);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+      padding:10px 24px 16px; opacity:0; transform:translateY(-6px); pointer-events:none;
+      transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .mobile-menu.open{opacity:1; transform:translateY(0); pointer-events:auto}
+    .mobile-menu a{display:block; color:var(--text); font-weight:500; font-size:16px; padding:11px 4px; border-bottom:1px solid var(--line)}
+    .mobile-menu a:last-child{border-bottom:0}
+    .mobile-menu a:hover{text-decoration:none; color:var(--green)}
+  }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    body{transition:none}
   }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/logo-symbol.png" alt="AI Cheat Engine logo"> AI Cheat Engine</a>
-    <div class="links">
-      <a href="#how">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#shots">Screenshots</a>
+    <a class="brand" href="#top"><img src="assets/logo-symbol.png" alt=""> AI Cheat Engine</a>
+    <div class="nav-links">
+      <a class="nl" href="#why">Why use it</a>
+      <a class="nl" href="#how">How it works</a>
+      <a class="nl" href="#features">Features</a>
+      <a class="nl" href="#shots">Screenshots</a>
+      <a class="nl" href="https://github.com/Benyahya7/ai-cheat-engine">GitHub</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light / dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <a class="btn small" href="#download">Download</a>
     </div>
   </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#why">Why use it</a>
+  <a href="#how">How it works</a>
+  <a href="#features">Features</a>
+  <a href="#shots">Screenshots</a>
+  <a href="#download">Download</a>
+  <a href="https://github.com/Benyahya7/ai-cheat-engine">GitHub</a>
+</div>
 
 <header id="top">
   <div class="wrap hero">
     <div>
       <h1>Tell it what you want.<br><span>It finds it.</span></h1>
       <p class="lede">AI Cheat Engine is a memory scanner for Windows with an AI agent
-      that drives the scans for you. Find your health, freeze your ammo, map a
-      whole player struct — just by asking, in plain English.</p>
+      that drives the scans for you. Find your health, freeze your ammo, make a
+      value permanent — just by asking, in plain English.</p>
       <div class="cta-row">
-        <a class="btn" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download for Windows</a>
+        <a class="btn" href="#download">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/Benyahya7/ai-cheat-engine">View on GitHub</a>
       </div>
       <div class="badges">
-        <span class="badge"><b>v1.8.5</b></span>
+        <span class="badge beta"><b>v2.0.1 Beta</b> — newest</span>
+        <span class="badge"><b>v1.8.5</b> — stable</span>
         <span class="badge">Windows 10 / 11 · 64-bit</span>
-        <span class="badge">12.2 MB · no install</span>
         <span class="badge">Free · MIT license</span>
         <span class="badge">Single-player only</span>
       </div>
     </div>
-    <div>
-      <div class="logo-tile"><img src="assets/logo.png" alt="AI Cheat Engine logo"></div>
-      <div class="logo-cap">Free download — unzip and run, no installer, no account.</div>
+    <div class="shot-frame">
+      <img src="assets/shot-look.jpg" alt="AI Cheat Engine reading the health number straight off the game window with its Look tool" width="1280" height="718">
     </div>
   </div>
 </header>
 
-<section id="how">
-  <div class="wrap">
+<section id="why">
+  <div class="wrap reveal">
+    <h2>Why use it</h2>
+    <p class="sub">Cheat Engine is powerful, but its workflow — scan, change the value,
+    scan again, hope — takes practice. This app keeps the power and removes the homework.</p>
+    <div class="why-list">
+      <div class="why-row">
+        <h3>Talk to it like a person</h3>
+        <p>Type <b>“find my health”</b> or <b>“freeze my ammo at 30”</b> and the AI agent runs the
+        scans, narrows the results and freezes the value for you. No manual scan-filter-repeat
+        routine to learn first.</p>
+      </div>
+      <div class="why-row">
+        <h3>The AI is built in — and offline</h3>
+        <p>A fine-tuned model made for this app runs <b>on your own PC</b>: no API key, no account,
+        no internet, and nothing you type leaves the machine. Prefer a bigger cloud model instead?
+        Bring your own key for DeepSeek, OpenAI, Gemini, Anthropic and others.</p>
+      </div>
+      <div class="why-row">
+        <h3>It can see your game</h3>
+        <p>Hit <b>Look</b> and the agent screenshots the game window and reads the numbers on
+        screen itself — your health, your ammo — so you don't have to read them out and type them in.</p>
+      </div>
+      <div class="why-row">
+        <h3>Don't know the number? Fine.</h3>
+        <p>Some values never show on screen. Unknown-value scanning snapshots memory first, then
+        narrows by <b>changed / increased / decreased</b> as you play — the classic way to find a
+        hidden health bar.</p>
+      </div>
+      <div class="why-row">
+        <h3>Values that move on their own</h3>
+        <p>Freezing is just the start. Set a value to <b>hold</b>, <b>climb</b> on its own,
+        <b>loop</b> up and down between two numbers, or <b>drift on a timer</b> — money that
+        refills itself, a countdown that never quite runs out.</p>
+      </div>
+      <div class="why-row">
+        <h3>Make it permanent</h3>
+        <p>When a game keeps overwriting your value, one click patches the instruction that
+        writes it, so the game stops changing it. The original code is saved, and
+        <b>Restore puts it back byte for byte</b>.</p>
+      </div>
+      <div class="why-row">
+        <h3>It refuses bad writes</h3>
+        <p>Every write is checked first. Dead addresses, unreadable memory and out-of-range
+        values are refused with a plain explanation instead of a silent failure or a crash.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap reveal">
     <h2>How it works</h2>
     <p class="sub">Three steps. No hex editing, no tutorials — the agent does the
     scanning, you just play.</p>
@@ -172,64 +337,76 @@
       </div>
       <div class="step">
         <div class="n">3</div>
-        <h3>Freeze it</h3>
-        <p>The value stays frozen while you play. Save it as a cheat table and
-        it still works after you restart the game.</p>
+        <h3>Freeze it — or more</h3>
+        <p>The value stays frozen while you play, or set it climbing, looping, or
+        patched permanent. Save it as a cheat table and it still works after you
+        restart the game.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="features">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Everything in the box</h2>
     <p class="sub">A full memory toolkit, not just a scanner — built up from the
     classic Cheat Engine workflow, with an AI on top.</p>
     <div class="grid">
       <div class="card"><h3>AI agent</h3><p>Plain-English chat that finds the game, scans, narrows and freezes values for you — and explains what it found.</p></div>
+      <div class="card"><h3>Built-in offline model</h3><p>A fine-tuned FunctionGemma model that runs locally with the bundled llama.cpp server. One tap in Settings downloads it; after that, no key and no internet.</p></div>
       <div class="card"><h3>Any AI provider</h3><p>OpenRouter, Cohere, OpenAI, DeepSeek, Gemini, Anthropic, Groq, or any OpenAI-compatible endpoint. Paste a key, pick a model from the list it returns.</p></div>
-      <div class="card"><h3>Memory scan</h3><p>Int32, Float, Double, Byte and String, with changed / unchanged / increased / decreased filters to narrow any value down.</p></div>
+      <div class="card"><h3>Memory scan</h3><p>Int64, Int32, Int16, Float, Double, Byte and String — plus unknown-value scans — with changed / unchanged / increased / decreased filters to narrow any value down.</p></div>
+      <div class="card"><h3>Look</h3><p>The agent captures the game window and reads the numbers on screen with OCR, then scans for the one you meant.</p></div>
+      <div class="card"><h3>Value behaviors</h3><p>Hold a value, make it climb, loop it between two bounds, or drift it on a timer — set per address, saved in your table.</p></div>
+      <div class="card"><h3>Make it permanent</h3><p>NOP-patch the instruction that writes a value, with the original bytes saved and a byte-exact restore. Stale or unsafe patches are refused.</p></div>
       <div class="card"><h3>Pointer scan</h3><p>Finds pointer chains that survive a game restart, and re-resolves them on every read.</p></div>
       <div class="card"><h3>AOB scan</h3><p>Byte-pattern search with <code>??</code> wildcards, so signatures keep working after game updates.</p></div>
       <div class="card"><h3>Disassembly</h3><p>Real machine code at any address, plus “find what writes here” — hardware breakpoints catch the exact instruction changing a value.</p></div>
       <div class="card"><h3>Structure dissect</h3><p>Maps the fields around an address — health, ammo, position, names, pointers — in one view.</p></div>
-      <div class="card"><h3>Cheat tables</h3><p>Save your finds, close everything, load them back later. Chains re-resolve, frozen values come right back.</p></div>
+      <div class="card"><h3>Cheat tables</h3><p>Save your finds, close everything, load them back later. Chains re-resolve, frozen values and behaviors come right back.</p></div>
       <div class="card"><h3>Unreal / Unity</h3><p>Experimental support: it detects the engine, and for Unreal games it tries to walk straight to your player instead of blind scanning. Full object-name browsing isn't there yet.</p></div>
       <div class="card"><h3>Trainer export</h3><p>Turn a table into a small standalone trainer exe with hotkeys — F1, F2 — you can give to a friend.</p></div>
-      <div class="card"><h3>Day / night themes</h3><p>Light by day, dark by night, switching automatically on your clock — or forced with one tap.</p></div>
       <div class="card"><h3>Your keys stay yours</h3><p>API keys are entered at runtime and kept in memory only. Never saved to disk, never sent anywhere but the provider you picked.</p></div>
     </div>
   </div>
 </section>
 
-<section id="shots">
-  <div class="wrap">
-    <h2>See it</h2>
-    <p class="sub">Processes, scanner and AI chat in one window — in both themes.</p>
+<section id="shots" class="alt">
+  <div class="wrap reveal">
+    <h2>See it running</h2>
+    <p class="sub">Real screenshots of the app at work — the Look tool reading a game
+    window, a permanent patch applied, a value looping on its own.</p>
     <div class="shots">
       <figure>
-        <img src="assets/screenshot-day.jpg" alt="AI Cheat Engine, day theme">
-        <figcaption><b>Day theme</b> — the app as it runs, light by day.</figcaption>
+        <p class="fig-label"><b>Make it permanent</b> — a patch applied, original bytes saved, Restore one click away</p>
+        <div class="shot-frame"><img src="assets/shot-patch.jpg" alt="AI Cheat Engine with a NOP patch applied and its original bytes listed" width="1280" height="718" loading="lazy"></div>
       </figure>
       <figure>
-        <img src="assets/screenshot-night.jpg" alt="AI Cheat Engine, night theme">
-        <figcaption><b>Night theme</b> — the app as it runs, dark by night.</figcaption>
+        <p class="fig-label"><b>Value behaviors</b> — the Loop editor: rate, minimum and maximum per address</p>
+        <div class="shot-frame"><img src="assets/shot-behavior.jpg" alt="AI Cheat Engine address list with the Loop behavior editor open" width="1280" height="719" loading="lazy"></div>
+      </figure>
+      <figure>
+        <p class="fig-label"><b>Day theme</b> — processes, scanner and AI chat in one window</p>
+        <div class="shot-frame"><img src="assets/screenshot-day.jpg" alt="AI Cheat Engine in its light day theme" loading="lazy"></div>
+      </figure>
+      <figure>
+        <p class="fig-label"><b>Night theme</b> — the same window after dark</p>
+        <div class="shot-frame"><img src="assets/screenshot-night.jpg" alt="AI Cheat Engine in its dark night theme" loading="lazy"></div>
       </figure>
     </div>
   </div>
 </section>
 
 <section id="download">
-  <div class="wrap">
+  <div class="wrap reveal">
     <div class="dl beta">
-      <span class="beta-tag">BETA</span>
-      <h2>Download AI Cheat Engine v2.0.1 <span style="color:var(--green)">Beta</span></h2>
-      <p class="sub" style="margin:0 auto 26px">The newest build — the AI moves in. Free for Windows, no installer, no account, no ads.</p>
+      <div class="dl-head"><span class="beta-tag">BETA</span><h2>AI Cheat Engine v2.0.1 Beta</h2></div>
+      <p class="dsub">The newest build — the AI moves in. Free for Windows, no installer, no account, no ads.</p>
       <div class="dl-btns">
         <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip">Download the app — 31.8 MB</a>
         <a class="btn model" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf">Download the AI model — 241 MB</a>
       </div>
-      <p class="note" style="max-width:640px; margin-left:auto; margin-right:auto"><b>The model is optional.</b>
+      <p class="note"><b>The model is optional.</b>
       It is the app's built-in AI brain — a FunctionGemma model fine-tuned for this app — so the AI chat
       works with no API key and no internet. Skip it here if you like: the app can download it by itself
       with one tap in Settings. If you grab it now, drop the file into the app's <b>models</b> folder.</p>
@@ -247,29 +424,34 @@
         <span>Keep <b>memory_engine.dll</b> beside it</span>
         <span>Single-player games only</span>
       </div>
-      <div class="sum">
-        <button class="copybtn" data-t="md5beta" type="button">Copy</button>
-        MD5 — app zip<br><code id="md5beta">8c4fdd30018f764e32dc87f5ca9fcce4</code>
-      </div>
-      <div class="sum">
-        <button class="copybtn" data-t="md5model" type="button">Copy</button>
-        MD5 — AI model<br><code id="md5model">d89deb9e960f1a47b21c58833720f697</code>
+      <div class="sums">
+        <div class="sum">
+          <button class="copybtn" data-t="md5beta" type="button">Copy</button>
+          MD5 — app zip<br><code id="md5beta">8c4fdd30018f764e32dc87f5ca9fcce4</code>
+        </div>
+        <div class="sum">
+          <button class="copybtn" data-t="md5model" type="button">Copy</button>
+          MD5 — AI model<br><code id="md5model">d89deb9e960f1a47b21c58833720f697</code>
+        </div>
       </div>
       <p class="note">Beta means newer and less battle-tested. If anything misbehaves, the stable
       build below still works — and an <a href="https://github.com/Benyahya7/ai-cheat-engine/issues">issue report</a> helps a lot.</p>
     </div>
+
     <div class="dl stable">
-      <h2>Prefer the stable build? v1.8.5</h2>
-      <p class="sub" style="margin:0 auto 26px">The proven build. Free for Windows. No installer, no account, no ads.</p>
+      <div class="dl-head"><span class="stable-tag">STABLE</span><h2>AI Cheat Engine v1.8.5</h2></div>
+      <p class="dsub">The proven build. Free for Windows. No installer, no account, no ads.</p>
       <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download for Windows — 12.2 MB</a>
       <div class="reqs">
         <span>Windows 10 / 11, 64-bit</span>
         <span>Unzip and run <b>ai_cheat_engine.exe</b></span>
         <span>Keep <b>memory_engine.dll</b> beside it</span>
       </div>
-      <div class="sum">
-        <button class="copybtn" data-t="md5" type="button">Copy</button>
-        MD5 checksum<br><code id="md5">054017f2d9cec53eed87e14c7caec356</code>
+      <div class="sums">
+        <div class="sum">
+          <button class="copybtn" data-t="md5" type="button">Copy</button>
+          MD5 checksum<br><code id="md5">054017f2d9cec53eed87e14c7caec356</code>
+        </div>
       </div>
       <p class="note"><b>Your API key stays yours.</b> The app asks for a key only
       when you use the AI chat, keeps it in memory while it runs, and never
@@ -283,7 +465,8 @@
 
 <footer>
   <div class="wrap">
-    <span>AI Cheat Engine — free, open source (MIT). For <b style="color:var(--text)">single-player games only</b>. Do not use it on online multiplayer games.</span>
+    <span class="by">AI Cheat Engine — by <b>Benyahya</b>. Free, open source (MIT).</span>
+    <span>For <b style="color:var(--text)">single-player games only</b> — do not use it on online multiplayer games.</span>
     <span class="right">
       <a href="https://github.com/Benyahya7/ai-cheat-engine">GitHub</a>
       <a href="https://github.com/Benyahya7/ai-cheat-engine/releases">Releases</a>
@@ -296,7 +479,7 @@
   document.querySelectorAll('.copybtn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var md5 = document.getElementById(btn.getAttribute('data-t')).textContent.trim();
-      var done = function () { btn.textContent = 'Copied'; };
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1600); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(md5).then(done, function () { });
       } else {
@@ -307,6 +490,28 @@
       }
     });
   });
+  var themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur);
+    try { localStorage.setItem('ace-theme', cur); } catch (e) { }
+  });
+  var menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); });
+  });
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
 </script>
 
 </body>
