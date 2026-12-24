@@ -5,21 +5,53 @@ the scans for you. Tell it what you want in plain English — "find my health",
 "freeze my ammo" — and it finds the game, scans, narrows the value down, and
 freezes it. Single-player games only.
 
-![AI Cheat Engine](docs/assets/logo.png)
+![The agent reading the health number straight off the game window with its Look tool](docs/assets/shot-look.jpg)
 
-**Latest release: v1.8.5** — download it from
-[Releases](https://github.com/Benyahya7/ai-cheat-engine/releases/latest)
-(no install: unzip and run `ai_cheat_engine.exe`).
+**Website:** https://benyahya7.github.io/ai-cheat-engine/
 
-Website: https://benyahya7.github.io/ai-cheat-engine/
+## Download
+
+No install: unzip and run `ai_cheat_engine.exe` (keep `memory_engine.dll`,
+`trainer.exe` and the `data/` folder beside it). Windows 10 / 11, 64-bit.
+
+- **[v2.0.1 Beta — app (31.8 MB)](https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip)**
+  — the newest build. MD5: `8c4fdd30018f764e32dc87f5ca9fcce4`
+- **[v2.0.1 Beta — AI model (241 MB, optional)](https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf)**
+  — the built-in offline AI brain (a FunctionGemma model fine-tuned for this
+  app), so the AI chat works with no API key and no internet. Skip it if you
+  like: the app can download it by itself with one tap in Settings. If you
+  grab it now, drop the file into the app's `models` folder.
+  MD5: `d89deb9e960f1a47b21c58833720f697`
+- **[v1.8.5 Stable (12.2 MB)](https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip)**
+  — the proven build. MD5: `054017f2d9cec53eed87e14c7caec356`
+
+All releases: [Releases](https://github.com/Benyahya7/ai-cheat-engine/releases)
 
 ## Features
 
+- **AI agent** — a chat panel that runs the tools below for you: find the
+  game, scan, narrow, freeze, explain disassembly — in plain English.
+- **Built-in offline model** — a fine-tuned FunctionGemma model that runs
+  locally with the bundled llama.cpp server. One tap in Settings downloads
+  it; after that, no key and no internet.
+- **Any AI provider** — OpenRouter, Cohere, OpenAI, DeepSeek, Google Gemini,
+  Anthropic, Groq, or a custom OpenAI-compatible endpoint. Paste a key and
+  the app shows the models that key can use — pick one from the list.
+- **Look** — the agent captures the game window and reads the numbers on
+  screen with OCR, then scans for the one you meant.
 - **Process list with icons** — every running process with its own icon, plus
   live search to filter by name. Attach with one click.
-- **Memory scan** — Int32, Float, Double, Byte and String. First scan plus
-  next-scan filters: changed, unchanged, increased, decreased.
+- **Memory scan** — Int64, Int32, Int16, Float, Double, Byte and String,
+  plus unknown-value scans. First scan plus next-scan filters: changed,
+  unchanged, increased, decreased.
 - **Freeze & edit** — freeze any value so it stays put, or edit it directly.
+  Every write is validated first; dead addresses, unreadable memory and
+  out-of-range values are refused with a plain explanation.
+- **Value behaviors** — per address: hold a value, make it climb on its own,
+  loop it up and down between two numbers, or drift it on a timer.
+- **Make it permanent** — NOP-patch the instruction that writes a value,
+  with the original bytes saved and a byte-exact restore. Stale or unsafe
+  patches are refused.
 - **Pointer scan** — find pointer chains that survive a game restart, and
   resolve through them on every read.
 - **AOB scan** — byte-pattern search with `??` wildcards, so signatures
@@ -30,25 +62,27 @@ Website: https://benyahya7.github.io/ai-cheat-engine/
 - **Structure dissect** — map the fields around an address: health, ammo,
   position, names, pointers.
 - **Cheat tables** — save your finds, close everything, reload later. Pointer
-  chains re-resolve to the new addresses; frozen values come right back.
-- **Unreal / Unity support** — detects the engine; for Unreal games it walks
-  straight to your player instead of blind scanning.
+  chains re-resolve to the new addresses; frozen values and behaviors come
+  right back.
+- **Unreal / Unity support (experimental)** — detects the engine; for Unreal
+  games it tries to walk straight to your player instead of blind scanning.
+  Full object-name browsing isn't there yet.
 - **Trainer export** — turn a table into a small standalone trainer exe with
   hotkeys (F1, F2, …) you can give to a friend.
-- **AI agent** — a chat panel that runs the tools above for you: find the game,
-  scan, narrow, freeze, explain disassembly. Works with **any provider**:
-  OpenRouter, Cohere, OpenAI, DeepSeek, Google Gemini, Anthropic, Groq, or a
-  custom OpenAI-compatible endpoint. Paste a key and the app shows the models
-  that key can use — pick one from the list.
 - **Day / night themes** — light by day, dark by night, switching
   automatically on your clock (07:00–19:00), with a manual Day / Night / Auto
   switch.
+
+![A permanent patch applied, original bytes saved, Restore one click away](docs/assets/shot-patch.jpg)
+
+![The Loop behavior editor: rate, minimum and maximum per address](docs/assets/shot-behavior.jpg)
 
 ## Your API key stays yours
 
 API keys are **entered at runtime in Settings and kept in memory only**. They
 are never saved to disk, never written into the code, and never sent anywhere
-except the provider you picked. Close the app and the key is gone.
+except the provider you picked. Close the app and the key is gone. (The
+built-in offline model needs no key at all.)
 
 ## Requirements
 
