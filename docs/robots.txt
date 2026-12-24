@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benyahya7.github.io/ai-cheat-engine/sitemap.xml
