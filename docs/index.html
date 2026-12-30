@@ -25,10 +25,10 @@
   "name": "AI Cheat Engine",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "GameApplication",
-  "softwareVersion": "2.0.1",
+  "softwareVersion": "2.1.1",
   "description": "AI Cheat Engine is a Cheat Engine-style memory scanner for Windows with an AI agent that drives the scans for you. Built-in offline AI, no key needed. Free download, single-player games only.",
   "url": "https://benyahya7.github.io/ai-cheat-engine/",
-  "downloadUrl": "https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip",
+  "downloadUrl": "https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.1.1/ai-cheat-engine-v2.1.1.zip",
   "license": "https://opensource.org/licenses/MIT",
   "offers": {
     "@type": "Offer",
@@ -290,7 +290,7 @@
       <div class="dl-wrap">
         <button class="btn small" id="dlBtn" type="button" aria-haspopup="true" aria-expanded="false">Download<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
         <div class="dl-dropdown" id="dlDropdown" role="menu" aria-label="Download versions">
-          <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip" role="menuitem"><span class="dl-txt"><span class="t">AI Cheat Engine v2.0.1</span><span class="s">App for Windows · 31.8 MB</span></span><span class="tag beta-tag">BETA</span></a>
+          <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.1.1/ai-cheat-engine-v2.1.1.zip" role="menuitem"><span class="dl-txt"><span class="t">AI Cheat Engine v2.1.1</span><span class="s">App for Windows · 31.8 MB</span></span><span class="tag beta-tag">BETA</span></a>
           <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf" role="menuitem"><span class="dl-txt"><span class="t">AI model</span><span class="s">Optional, for the Beta · 241 MB</span></span></a>
           <a href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip" role="menuitem"><span class="dl-txt"><span class="t">AI Cheat Engine v1.8.5</span><span class="s">App for Windows · 12.2 MB</span></span><span class="tag stable-tag">STABLE</span></a>
         </div>
@@ -319,7 +319,7 @@
         <a class="btn ghost" href="https://github.com/Benyahya7/ai-cheat-engine">View on GitHub</a>
       </div>
       <div class="badges">
-        <span class="badge beta"><b>v2.0.1 Beta</b> — newest</span>
+        <span class="badge beta"><b>v2.1.1 Beta</b> — newest</span>
         <span class="badge stable"><b>v1.8.5</b> — stable</span>
         <span class="badge">Windows 10 / 11 · 64-bit</span>
         <span class="badge">Free · MIT license</span>
@@ -411,6 +411,42 @@
   </div>
 </section>
 
+<section id="report">
+  <div class="wrap reveal">
+    <h2>Stuck? Talk to us — from inside the app</h2>
+    <p class="sub">New in v2.1.1: a <b>Report button</b> built into the app. It is the way
+    you and the developer communicate — no account, no forum, no public post.</p>
+    <div class="why-list">
+      <div class="why-row">
+        <h3>Say it in your own words</h3>
+        <p>Something went wrong, or a hunt hit a wall? Tap <b>Report</b> and write what
+        happened, the way you would tell a person. That is the whole form.</p>
+      </div>
+      <div class="why-row">
+        <h3>Show exactly where it got stuck</h3>
+        <p>The app can attach a <b>blocker trail</b>: the steps it just took and the exact
+        step where it stopped — attach failed, a scan found zero, the narrowing stalled,
+        a freeze was refused. It stays off unless you tick the box, and you read the full
+        text before anything sends. Nothing leaves the app without you seeing it first.</p>
+      </div>
+      <div class="why-row">
+        <h3>Private, not public</h3>
+        <p>Reports go to the developer's <b>private inbox</b> — never a public page, never
+        a comment thread. Anything that looks like an API key is stripped out automatically.
+        No internet at the moment you write it? Save the report as a file instead and send
+        it later.</p>
+      </div>
+      <div class="why-row">
+        <h3>Your report is how it gets fixed</h3>
+        <p>This is why the button exists. The blockers people report most are the ones that
+        get fixed first — and real reports of where the hunt went wrong teach the built-in
+        AI where it stumbles, so the app gets better for everyone. One report can solve the
+        same problem for every player who would have hit it next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap reveal">
     <h2>Everything in the box</h2>
@@ -432,6 +468,7 @@
       <div class="card"><h3>Unreal / Unity</h3><p>Experimental support: it detects the engine, and for Unreal games it tries to walk straight to your player instead of blind scanning. Full object-name browsing isn't there yet.</p></div>
       <div class="card"><h3>Trainer export</h3><p>Turn a table into a small standalone trainer exe with hotkeys — F1, F2 — you can give to a friend.</p></div>
       <div class="card"><h3>Your keys stay yours</h3><p>API keys are entered at runtime and kept in memory only. Never saved to disk, never sent anywhere but the provider you picked.</p></div>
+      <div class="card"><h3>Report button</h3><p>Hit a wall? Send the developer a report from inside the app — your own words, plus the exact step where it got stuck if you tick the box. It lands in a private inbox, never in public.</p></div>
     </div>
   </div>
 </section>
@@ -465,10 +502,10 @@
 <section id="download">
   <div class="wrap reveal">
     <div class="dl beta">
-      <div class="dl-head"><span class="beta-tag">BETA</span><h2>AI Cheat Engine v2.0.1 Beta</h2></div>
-      <p class="dsub">The newest build — the AI moves in. Free for Windows, no installer, no account, no ads.</p>
+      <div class="dl-head"><span class="beta-tag">BETA</span><h2>AI Cheat Engine v2.1.1 Beta</h2></div>
+      <p class="dsub">The newest build — now with the Report button, so the app can hear back from you. Free for Windows, no installer, no account, no ads.</p>
       <div class="dl-btns">
-        <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip">Download the app — 31.8 MB</a>
+        <a class="btn big" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.1.1/ai-cheat-engine-v2.1.1.zip">Download the app — 31.8 MB</a>
         <a class="btn model" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf">Download the AI model — 241 MB</a>
       </div>
       <p class="note"><b>The model is optional.</b>
@@ -476,6 +513,7 @@
       works with no API key and no internet. Skip it here if you like: the app can download it by itself
       with one tap in Settings. If you grab it now, drop the file into the app's <b>models</b> folder.</p>
       <ul class="whatsnew">
+        <li><b>New in 2.1.1 — the Report button</b> — get stuck or hit a glitch, and you can tell the developer from inside the app, with the exact step where it went wrong attached. <a href="#report">How it works</a></li>
         <li><b>Built-in offline AI</b> — one tap downloads the model, then the chat works with no key.</li>
         <li><b>Unknown-value scan</b> — narrow by changed / increased / decreased when you don't know the number.</li>
         <li><b>Int64 + Int16</b> scans join Int32, Float, Double, Byte and String.</li>
@@ -492,7 +530,7 @@
       <div class="sums">
         <div class="sum">
           <button class="copybtn" data-t="md5beta" type="button">Copy</button>
-          MD5 — app zip<br><code id="md5beta">8c4fdd30018f764e32dc87f5ca9fcce4</code>
+          MD5 — app zip<br><code id="md5beta">86d9b7c358f923c9c44504b8f83a015e</code>
         </div>
         <div class="sum">
           <button class="copybtn" data-t="md5model" type="button">Copy</button>
@@ -500,7 +538,8 @@
         </div>
       </div>
       <p class="note">Beta means newer and less battle-tested. If anything misbehaves, the stable
-      build below still works — and an <a href="https://github.com/Benyahya7/ai-cheat-engine/issues">issue report</a> helps a lot.</p>
+      build below still works — and the <b>Report button</b> in the app sends the problem
+      straight to the developer, so it can actually get fixed.</p>
     </div>
 
     <div class="dl stable">
