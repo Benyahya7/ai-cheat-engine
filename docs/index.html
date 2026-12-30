@@ -219,6 +219,22 @@
   .note{color:var(--muted); font-size:14.5px; margin:22px auto 0; max-width:640px}
   .note b{color:var(--text)}
 
+  /* all versions */
+  .ver-list{border-top:1px solid var(--line)}
+  .ver-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 32px; padding:26px 0; border-bottom:1px solid var(--line); align-items:start}
+  .ver-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px}
+  .ver-head h3{margin:0; font-size:19px; letter-spacing:-.01em}
+  .ver-date{color:var(--muted2); font-size:14px}
+  .ver-row p{margin:0; color:var(--muted); font-size:15.5px; max-width:62ch}
+  .ver-row p b{color:var(--text); font-weight:600}
+  .ver-meta{margin-top:10px; color:var(--muted2); font-size:13px}
+  .ver-meta code{color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; word-break:break-all}
+  .ver-sub{grid-column:1 / -1; display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-top:16px}
+  .ver-sub .vs-txt{flex:1 1 320px; min-width:0; color:var(--muted); font-size:14.5px}
+  .ver-sub .vs-txt b{color:var(--text); font-weight:600}
+  .ver-sub .vs-txt code{color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; word-break:break-all}
+  @media (max-width:860px){ .ver-row{grid-template-columns:1fr} }
+
   /* footer */
   footer{border-top:1px solid var(--line); padding:38px 0 46px; color:var(--muted2); font-size:14px}
   footer .wrap{display:flex; gap:16px 22px; flex-wrap:wrap; align-items:center}
@@ -563,6 +579,51 @@
       the box.</p>
       <p class="note">Source code, build instructions and older releases:
       <a href="https://github.com/Benyahya7/ai-cheat-engine">github.com/Benyahya7/ai-cheat-engine</a></p>
+    </div>
+
+    <p class="note" style="text-align:center">Looking for an older version? <a href="#versions">See all versions ↓</a></p>
+  </div>
+</section>
+
+<section id="versions" class="alt">
+  <div class="wrap reveal">
+    <h2>All versions</h2>
+    <p class="sub">Every published build, newest first. The Beta is the newest, the
+    Stable is the proven one — and the older builds stay here, so you can always go back.</p>
+    <div class="ver-list">
+      <div class="ver-row">
+        <div class="ver-main">
+          <div class="ver-head"><h3>v2.1.1</h3><span class="beta-tag">BETA</span><span class="ver-date">December 30, 2026</span></div>
+          <p><b>Talk to us: the Report button.</b> Tell the developer from inside the app
+          where you got stuck — in your own words, with the exact step it stopped at.
+          Everything from v2.0.1 is in.</p>
+          <div class="ver-meta">App for Windows · 31.8 MB · MD5 <code>86d9b7c358f923c9c44504b8f83a015e</code></div>
+        </div>
+        <a class="btn" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.1.1/ai-cheat-engine-v2.1.1.zip">Download</a>
+      </div>
+      <div class="ver-row">
+        <div class="ver-main">
+          <div class="ver-head"><h3>v2.0.1</h3><span class="beta-tag">BETA</span><span class="ver-date">December 21, 2026</span></div>
+          <p><b>The AI moves in.</b> Built-in offline model support, unknown-value scan,
+          value behaviors, Look, and make-it-permanent patches.</p>
+          <div class="ver-meta">App for Windows · 31.8 MB · MD5 <code>8c4fdd30018f764e32dc87f5ca9fcce4</code></div>
+        </div>
+        <a class="btn" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/ai-cheat-engine-v2.0.1.zip">Download</a>
+        <div class="ver-sub">
+          <span class="vs-txt"><b>AI model (optional)</b> — functiongemma-ace.gguf · 241 MB · MD5 <code>d89deb9e960f1a47b21c58833720f697</code><br>
+          This same model file works for v2.1.1 too — or skip the download: the app can fetch it by itself with one tap in Settings.</span>
+          <a class="btn ghost" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v2.0.1/functiongemma-ace.gguf">Download the model</a>
+        </div>
+      </div>
+      <div class="ver-row">
+        <div class="ver-main">
+          <div class="ver-head"><h3>v1.8.5</h3><span class="stable-tag">STABLE</span><span class="ver-date">December 8, 2026</span></div>
+          <p><b>Model list from your key.</b> The proven stable build — pick a model from
+          the list your own API key returns, no typing names by hand.</p>
+          <div class="ver-meta">App for Windows · 12.2 MB · MD5 <code>054017f2d9cec53eed87e14c7caec356</code></div>
+        </div>
+        <a class="btn stable-btn" href="https://github.com/Benyahya7/ai-cheat-engine/releases/download/v1.8.5/ai-cheat-engine-v1.8.5.zip">Download</a>
+      </div>
     </div>
   </div>
 </section>
